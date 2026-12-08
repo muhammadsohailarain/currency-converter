@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Currency Converter — Live Exchange Rates, USD to EUR &amp; More | CurrencyKit</title>
+<meta name="description" content="Free currency converter with live mid-market exchange rates for 160+ currencies. Convert USD to EUR, GBP to USD, check EUR to USD today, view rate history charts, calculate travel money and spot hidden exchange markups." />
+<link rel="canonical" href="https://currencykit.tapetoolhq.com/">
+<meta property="og:url" content="https://currencykit.tapetoolhq.com/">
+<meta name="keywords" content="currency converter, USD to EUR, EUR to USD today, exchange rate, GBP to USD, currency exchange rates, travel money calculator" />
+<meta property="og:title" content="CurrencyKit — Currency Converter with Live Mid-Market Rates" />
+<meta property="og:description" content="Convert 160+ currencies with live mid-market rates, history charts, travel money and markup calculators. Free, no sign-up." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#faf6ee; --surface:#ffffff; --surface2:#f4eddd; --ink:#1e293b; --muted:#5d6879;
+  --line:#e6dcc6; --accent:#d97706; --accent-ink:#92400e; --accent-soft:#fdf0dc;
+  --good:#15803d; --bad:#b91c1c; --vault:#1e293b; --vault2:#27364d; --vault-ink:#f7f1e3; --vault-muted:#b9c4d4;
+  --shadow:0 10px 30px rgba(30,41,59,.10); --radius:14px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1320; --surface:#152133; --surface2:#1b2a41; --ink:#eef2f7; --muted:#a3b2c6;
+    --line:#2b3c55; --accent:#f0a832; --accent-ink:#f5bc55; --accent-soft:#2a2113;
+    --good:#4ade80; --bad:#f87171; --vault:#0a0f18; --vault2:#131e2f; --vault-ink:#f7f1e3; --vault-muted:#93a4bb;
+    --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1320; --surface:#152133; --surface2:#1b2a41; --ink:#eef2f7; --muted:#a3b2c6;
+  --line:#2b3c55; --accent:#f0a832; --accent-ink:#f5bc55; --accent-soft:#2a2113;
+  --good:#4ade80; --bad:#f87171; --vault:#0a0f18; --vault2:#131e2f; --vault-ink:#f7f1e3; --vault-muted:#93a4bb;
+  --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3,.serif{font-family:"Spectral",Georgia,"Times New Roman",serif}
+a{color:var(--accent-ink)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:60;background:var(--vault);color:var(--vault-ink);
+  border-bottom:3px solid var(--accent);box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.hbar{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--vault-ink)}
+.logo svg{flex:none}
+.logo b{font-family:"Spectral",Georgia,serif;font-size:23px;letter-spacing:.3px}
+.logo b span{color:var(--accent)}
+nav.main{display:flex;gap:4px;margin-left:8px}
+nav.main a{color:var(--vault-muted);text-decoration:none;font-size:14.5px;font-weight:600;padding:7px 10px;border-radius:8px}
+nav.main a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.hsearch{margin-left:auto;display:flex;align-items:center;gap:8px}
+.hsearch input{background:var(--vault2);border:1px solid #3a4c68;color:#fff;border-radius:9px;
+  padding:8px 12px;font-size:14px;width:180px;outline:none}
+.hsearch input::placeholder{color:#8494ab}
+.hsearch input:focus{border-color:var(--accent)}
+.tbtn{background:var(--vault2);border:1px solid #3a4c68;color:var(--vault-ink);border-radius:9px;
+  width:38px;height:38px;cursor:pointer;font-size:17px;line-height:1}
+.tbtn:hover{border-color:var(--accent)}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(160deg,var(--vault) 0%,var(--vault2) 78%);color:var(--vault-ink);
+  border-bottom:3px solid var(--accent);padding:34px 0 40px}
+.hero h1{font-size:clamp(28px,4.6vw,44px);margin:0 0 8px;font-weight:800;line-height:1.12}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.sub{margin:0 0 6px;color:var(--vault-muted);font-size:clamp(15px,2vw,17.5px);max-width:720px}
+.honest{display:inline-block;margin-top:10px;background:rgba(217,119,6,.16);border:1px solid rgba(217,119,6,.55);
+  color:#ffd9a0;border-radius:9px;padding:7px 12px;font-size:13.5px}
+.statusline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 14px;font-size:13.5px;color:var(--vault-muted)}
+.statusline .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:none}
+.statusline .dot.err{background:#f87171}
+.statusline .dot.load{background:#f0a832}
+button.refresh{background:transparent;border:1px solid #3a4c68;color:var(--vault-ink);border-radius:8px;
+  padding:5px 12px;font-size:13px;cursor:pointer;font-weight:600}
+button.refresh:hover{border-color:var(--accent);color:var(--accent)}
+
+/* converter card (in hero) */
+.conv-card{background:var(--surface);color:var(--ink);border-radius:18px;box-shadow:var(--shadow);
+  padding:22px;border-top:5px solid var(--accent)}
+.conv-card h2{margin:0 0 4px;font-size:22px}
+.conv-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin-top:14px}
+.field label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input[type=number],.field input[type=text],.field input[type=date]{
+  width:100%;padding:12px 13px;font-size:17px;border:1.5px solid var(--line);border-radius:11px;
+  background:var(--surface);color:var(--ink);outline:none;font-variant-numeric:tabular-nums}
+.field input:focus{border-color:var(--accent)}
+.swap{width:46px;height:46px;border-radius:50%;border:2px solid var(--accent);background:var(--accent-soft);
+  color:var(--accent-ink);font-size:19px;cursor:pointer;margin-bottom:2px}
+.swap:hover{background:var(--accent);color:#fff}
+.result-big{margin-top:18px;background:var(--surface2);border:1px dashed var(--accent);border-radius:13px;padding:16px 18px}
+.result-big .amt{font-family:"Spectral",Georgia,serif;font-size:clamp(26px,4vw,38px);font-weight:800;line-height:1.15}
+.result-big .unit{color:var(--muted);font-size:14.5px;margin-top:5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:6px 15px;font-size:14px;font-weight:600;cursor:pointer}
+.chip:hover,.chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+
+/* ---------- currency select ---------- */
+.csel{position:relative}
+.csel-btn{width:100%;display:flex;align-items:center;gap:9px;padding:11px 12px;background:var(--surface);
+  border:1.5px solid var(--line);border-radius:11px;cursor:pointer;font-size:16px;color:var(--ink);text-align:left}
+.csel-btn:hover{border-color:var(--accent)}
+.csel-btn .flag{font-size:21px;line-height:1}
+.csel-btn .code{font-weight:700}
+.csel-btn .name{color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csel-btn .car{margin-left:auto;color:var(--muted);font-size:12px}
+.csel-pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:50;background:var(--surface);
+  border:1.5px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;min-width:250px}
+.csel-pop input{width:100%;border:none;border-bottom:1px solid var(--line);padding:11px 12px;font-size:15px;
+  background:var(--surface);color:var(--ink);outline:none}
+.csel-list{max-height:264px;overflow:auto}
+.csel-opt{display:flex;align-items:center;gap:9px;width:100%;padding:9px 12px;background:none;border:none;
+  cursor:pointer;font-size:14.5px;color:var(--ink);text-align:left}
+.csel-opt:hover,.csel-opt.sel{background:var(--accent-soft)}
+.csel-opt .flag{font-size:19px}
+.csel-opt .code{font-weight:700;min-width:42px}
+.csel-opt .name{color:var(--muted);font-size:13px}
+.csel-none{padding:12px;color:var(--muted);font-size:14px}
+
+/* ---------- Sections & cards ---------- */
+main{padding:26px 0 10px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 22px}
+.cat{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:8px 18px;font-size:14.5px;font-weight:700;cursor:pointer}
+.cat.on{background:var(--vault);color:var(--vault-ink);border-color:var(--vault)}
+section.tools-sec{margin-bottom:30px}
+section.tools-sec>h2{font-size:26px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+section.tools-sec>h2::before{content:"";width:26px;height:4px;background:var(--accent);border-radius:2px;flex:none}
+section.tools-sec>.secsub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:0 2px 10px rgba(30,41,59,.05)}
+.card.wide{grid-column:1/-1}
+.card h3{margin:0 0 5px;font-size:20px}
+.card .desc{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:140px}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:11px 20px;
+  font-size:15px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--accent-ink)}
+.btn.ghost{background:var(--surface);color:var(--accent-ink);border:1.5px solid var(--accent)}
+.btn.small{padding:7px 14px;font-size:13.5px}
+.out{margin-top:14px;background:var(--surface2);border-radius:11px;padding:13px 15px;font-size:15px;display:none}
+.out.show{display:block}
+.out b.big{font-size:20px}
+.err{display:none;margin-top:12px;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;
+  border-radius:10px;padding:11px 14px;font-size:14px}
+.err.show{display:block}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .err{background:#3a1620;border-color:#7f2d3d;color:#fca5a5}
+}
+:root[data-theme="dark"] .err{background:#3a1620;border-color:#7f2d3d;color:#fca5a5}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.basket-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.bcell{background:var(--surface2);border-radius:11px;padding:11px 13px}
+.bcell .c{font-weight:700;font-size:13.5px;color:var(--muted)}
+.bcell .v{font-size:17.5px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+select.plain{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:11px;background:var(--surface);
+  color:var(--ink);font-size:15.5px;outline:none}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--surface2);border-radius:11px;padding:10px 12px}
+.stat .k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.stat .v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.up{color:var(--good)} .down{color:var(--bad)}
+canvas.chart{width:100%;height:230px;display:block;background:var(--surface2);border-radius:11px}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;
+  padding:2px 10px;font-size:12.5px;font-weight:700}
+.loading{color:var(--muted);font-size:14px}
+
+/* ---------- About / FAQ / footer ---------- */
+.info{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.info h2{margin:0 0 10px;font-size:25px}
+.info p{color:var(--muted);margin:0 0 10px;max-width:820px}
+details{border:1px solid var(--line);border-radius:11px;padding:13px 16px;margin-bottom:10px;background:var(--surface)}
+summary{cursor:pointer;font-weight:700;font-size:15.5px}
+details p{color:var(--muted);margin:9px 0 2px;font-size:14.5px}
+footer{background:var(--vault);color:var(--vault-muted);margin-top:36px;border-top:3px solid var(--accent);padding:30px 0 26px}
+footer h3{color:var(--vault-ink);margin:0 0 12px;font-size:19px}
+.net{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 16px;margin-bottom:22px}
+.net a{color:var(--vault-muted);text-decoration:none;font-size:14.5px;padding:4px 0}
+.net a:hover{color:var(--accent)}
+footer .fine{font-size:13px;border-top:1px solid #33445e;padding-top:14px;line-height:1.7}
+footer .fine b{color:var(--vault-ink)}
+.hidden-tool{display:none !important}
+.noresults{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);
+  padding:22px;text-align:center;color:var(--muted);margin-bottom:20px}
+.noresults.show{display:block}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .conv-grid{grid-template-columns:1fr}
+  .swap{justify-self:center;transform:rotate(90deg)}
+  nav.main{display:none}
+  .hsearch{margin-left:0;width:100%}
+  .hsearch input{flex:1;width:auto}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HFH91RXN7G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HFH91RXN7G');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "CurrencyKit",
+  "url": "https://currencykit.tapetoolhq.com/"
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#top" aria-label="CurrencyKit home">
+      <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#d97706"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#7c4a03" stroke-width="2" stroke-dasharray="3 4"/><text x="24" y="31.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="19" fill="#fff7e6">$</text></svg>
+      <b>Currency<span>Kit</span></b>
+    </a>
+    <nav class="main">
+      <a href="#converter">Converter</a>
+      <a href="#tools">Tools</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="hsearch">
+      <input id="toolSearch" type="search" placeholder="Search tools…" aria-label="Search tools" />
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Toggle light / dark theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1>Currency Converter — <em>Live Mid-Market Rates</em></h1>
+    <p class="sub">Convert 160+ world currencies in seconds — the same mid-market rates banks use between themselves, shown honestly with no hidden markup added by us.</p>
+    <span class="honest">Mid-market rates, updated daily — for information only, not trading rates. Banks and exchange offices charge a markup, so the rate you actually get will differ.</span>
+
+    <div class="statusline" role="status">
+      <span class="dot load" id="statusDot"></span>
+      <span id="statusText">Loading live rates…</span>
+      <button class="refresh" id="refreshBtn" type="button">↻ Refresh rates</button>
+    </div>
+
+    <!-- TOOL 1: Currency Converter -->
+    <div class="conv-card" id="converter" data-tool data-cat="convert" data-name="currency converter convert usd eur exchange">
+      <h2>Currency Converter</h2>
+      <p class="desc" style="color:var(--muted);margin:0;font-size:14.5px">Convert any amount between 160+ currencies at the live mid-market rate. Pick your currencies, type an amount, and see the result plus the exact rate in both directions.</p>
+      <div class="conv-grid">
+        <div class="field" style="grid-column:1/-1">
+          <label for="convAmount">Amount</label>
+          <input type="number" id="convAmount" value="100" min="0" step="any" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label>From</label>
+          <div id="convFrom"></div>
+        </div>
+        <button class="swap" id="convSwap" type="button" aria-label="Swap currencies">⇄</button>
+        <div class="field">
+          <label>To</label>
+          <div id="convTo"></div>
+        </div>
+      </div>
+      <div class="chips" id="convChips">
+        <button class="chip" data-amt="1" type="button">1</button>
+        <button class="chip" data-amt="10" type="button">10</button>
+        <button class="chip on" data-amt="100" type="button">100</button>
+        <button class="chip" data-amt="1000" type="button">1,000</button>
+        <button class="chip" data-amt="10000" type="button">10,000</button>
+      </div>
+      <div class="result-big">
+        <div class="amt num" id="convResult">Loading rates…</div>
+        <div class="unit num" id="convUnit"></div>
+        <div class="note" data-ratesrc></div>
+      </div>
+      <div class="err" id="convErr"></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="tools">
+  <div class="cats" role="tablist" aria-label="Tool categories">
+    <button class="cat on" data-cat="all" type="button">All Tools</button>
+    <button class="cat" data-cat="convert" type="button">Convert</button>
+    <button class="cat" data-cat="rates" type="button">Rates &amp; Charts</button>
+    <button class="cat" data-cat="travel" type="button">Travel &amp; Money</button>
+  </div>
+  <div class="noresults" id="noResults">No tools match your search. Try “convert”, “chart”, “travel” or “salary”.</div>
+
+  <!-- ============ CONVERT ============ -->
+  <section class="tools-sec" data-sec="convert">
+    <h2>Convert</h2>
+    <p class="secsub">Everyday conversions — single pairs, whole baskets, and crypto.</p>
+    <div class="grid">
+
+      <!-- TOOL 2: Basket -->
+      <div class="card wide" data-tool data-cat="convert" data-name="one to many basket multiple currencies at once">
+        <h3>One-to-Many Basket</h3>
+        <p class="desc">Enter one amount in one currency and instantly see what it is worth in 12 major world currencies at the same time — handy for comparing prices, budgets and offers across countries.</p>
+        <div class="row">
+          <div class="field"><label for="basketAmt">Amount</label><input type="number" id="basketAmt" value="250" min="0" step="any" inputmode="decimal" /></div>
+          <div class="field"><label>Base currency</label><div id="basketBase"></div></div>
+        </div>
+        <div class="basket-grid" id="basketGrid"><span class="loading">Loading rates…</span></div>
+        <p class="note" data-ratesrc></p>
+        <div style="margin-top:12px"><button class="btn ghost small" id="basketCopy" type="button">Copy all values</button> <span class="note" id="basketCopied"></span></div>
+        <div class="err" id="basketErr"></div>
+      </div>
+
+      <!-- TOOL 3: Crypto -->
+      <div class="card wide" data-tool data-cat="convert" data-name="crypto converter bitcoin ethereum btc eth solana">
+        <h3>Crypto Converter</h3>
+        <p class="desc">Convert Bitcoin, Ethereum and other top coins into US dollars, euros or pounds using live CoinGecko prices — or work out how much crypto a cash amount buys. Crypto prices move fast, so treat every figure as a snapshot.</p>
+        <div class="row">
+          <div class="field"><label for="cryptoAmt">Amount</label><input type="number" id="cryptoAmt" value="0.5" min="0" step="any" inputmode="decimal" /></div>
+          <div class="field"><label>Coin</label><select class="plain" id="cryptoCoin"></select></div>
+          <div class="field"><label>Currency</label><select class="plain" id="cryptoFiat">
+            <option value="usd">USD — US Dollar</option><option value="eur">EUR — Euro</option><option value="gbp">GBP — British Pound</option>
+          </select></div>
+          <div class="field"><label>Direction</label><select class="plain" id="cryptoDir">
+            <option value="tofiat">Coin → Currency</option><option value="tocoin">Currency → Coin</option>
+          </select></div>
+        </div>
+        <div class="out" id="cryptoOut"></div>
+        <div class="err" id="cryptoErr"></div>
+        <div class="tblwrap" style="margin-top:14px"><table id="cryptoTable"><thead><tr><th>Coin</th><th class="r">USD</th><th class="r">EUR</th><th class="r">GBP</th><th class="r">24h</th></tr></thead><tbody><tr><td colspan="5" class="loading">Loading live crypto prices…</td></tr></tbody></table></div>
+        <p class="note">⚠ Crypto is highly volatile — prices can move several percent in minutes. Informational only, not financial advice. Prices: CoinGecko.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RATES & CHARTS ============ -->
+  <section class="tools-sec" data-sec="rates">
+    <h2>Rates &amp; Charts</h2>
+    <p class="secsub">Today's key pairs, full rate tables, and history going back to 1999.</p>
+    <div class="grid">
+
+      <!-- TOOL 4: Popular pairs -->
+      <div class="card" data-tool data-cat="rates" data-name="popular pairs table eur usd gbp jpy top pairs">
+        <h3>Popular Pairs Table</h3>
+        <p class="desc">The eight currency pairs the world watches most, priced live from today's mid-market rates — the quickest way to check EUR/USD, GBP/USD and friends at a glance.</p>
+        <div class="tblwrap"><table id="pairsTable"><thead><tr><th>Pair</th><th class="r">Rate today</th><th class="r">Inverse</th></tr></thead><tbody><tr><td colspan="3" class="loading">Loading rates…</td></tr></tbody></table></div>
+        <p class="note" data-ratesrc></p>
+        <div class="err" id="pairsErr"></div>
+      </div>
+
+      <!-- TOOL 7: All rates -->
+      <div class="card" data-tool data-cat="rates" data-name="all rates table every currency full list search">
+        <h3>All Rates Table</h3>
+        <p class="desc">Browse the full list of 160+ currencies against any base currency you choose. Search by code or name to find a rate fast — every figure is today's live mid-market rate.</p>
+        <div class="row">
+          <div class="field"><label>Base currency</label><div id="allBase"></div></div>
+          <div class="field"><label for="allSearch">Search</label><input type="text" id="allSearch" placeholder="e.g. yen, GBP, peso…" /></div>
+        </div>
+        <div class="tblwrap" style="max-height:340px;overflow-y:auto;margin-top:12px"><table id="allTable"><thead><tr><th>Currency</th><th class="r">Rate</th></tr></thead><tbody><tr><td colspan="2" class="loading">Loading rates…</td></tr></tbody></table></div>
+        <p class="note" data-ratesrc></p>
+        <div class="err" id="allErr"></div>
+      </div>
+
+      <!-- TOOL 5: History chart -->
+      <div class="card wide" data-tool data-cat="rates" data-name="rate history chart graph trend 7 30 90 days">
+        <h3>Rate History Chart</h3>
+        <p class="desc">See how a currency pair has moved over the last 7, 30 or 90 days with a clear chart and the key numbers — opening rate, closing rate, high, low and the percentage change. Uses European Central Bank data via Frankfurter.</p>
+        <div class="row">
+          <div class="field"><label>From</label><div id="histFrom"></div></div>
+          <div class="field"><label>To</label><div id="histTo"></div></div>
+          <div class="field"><label>Range</label><select class="plain" id="histRange"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+          <div class="field"><label>&nbsp;</label><button class="btn" id="histBtn" type="button" style="width:100%">Load chart</button></div>
+        </div>
+        <div style="margin-top:14px"><canvas class="chart" id="histChart" width="900" height="230"></canvas></div>
+        <div class="stats" id="histStats"></div>
+        <p class="note" id="histSrc"></p>
+        <div class="err" id="histErr"></div>
+      </div>
+
+      <!-- TOOL 6: Historical lookup -->
+      <div class="card wide" data-tool data-cat="rates" data-name="historical rate lookup past date 1999 old rate archive">
+        <h3>Historical Rate Lookup</h3>
+        <p class="desc">Find the exact exchange rate on any past date from 1999 onward — useful for old invoices, contracts and records. Today's rate is shown beside it so you can see how far the pair has moved.</p>
+        <div class="row">
+          <div class="field"><label for="lookDate">Date</label><input type="date" id="lookDate" min="1999-01-04" /></div>
+          <div class="field"><label>From</label><div id="lookFrom"></div></div>
+          <div class="field"><label>To</label><div id="lookTo"></div></div>
+          <div class="field"><label>&nbsp;</label><button class="btn" id="lookBtn" type="button" style="width:100%">Look up rate</button></div>
+        </div>
+        <div class="out" id="lookOut"></div>
+        <div class="err" id="lookErr"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRAVEL & MONEY ============ -->
+  <section class="tools-sec" data-sec="travel">
+    <h2>Travel &amp; Money</h2>
+    <p class="secsub">Plan trip budgets, expose hidden exchange fees, and compare pay across borders.</p>
+    <div class="grid">
+
+      <!-- TOOL 8: Travel money -->
+      <div class="card" data-tool data-cat="travel" data-name="travel money calculator trip budget holiday cost per day">
+        <h3>Travel Money Calculator</h3>
+        <p class="desc">Planning a trip? Enter how many days you are away and your daily budget at home, and see the full trip cost in the destination currency — plus how much to carry in cash versus card.</p>
+        <div class="row">
+          <div class="field"><label for="trDays">Trip days</label><input type="number" id="trDays" value="7" min="1" max="365" step="1" /></div>
+          <div class="field"><label for="trDaily">Daily budget (home)</label><input type="number" id="trDaily" value="120" min="0" step="any" inputmode="decimal" /></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div class="field"><label>Home currency</label><div id="trHome"></div></div>
+          <div class="field"><label>Destination currency</label><div id="trDest"></div></div>
+        </div>
+        <div class="field" style="margin-top:10px"><label for="trCash">Cash share: <span id="trCashVal">30%</span> (rest on card)</label>
+          <input type="range" id="trCash" min="0" max="100" step="5" value="30" /></div>
+        <div class="out" id="trOut"></div>
+        <p class="note" data-ratesrc></p>
+        <div class="err" id="trErr"></div>
+      </div>
+
+      <!-- TOOL 9: Markup -->
+      <div class="card" data-tool data-cat="travel" data-name="exchange markup calculator hidden fee bank airport bureau cost">
+        <h3>Exchange Markup Calculator</h3>
+        <p class="desc">Banks, airports and exchange offices rarely give you the mid-market rate — they quietly keep a slice. Enter the rate you were offered and this tool reveals the hidden fee, in percent and in real money.</p>
+        <div class="row">
+          <div class="field"><label for="mkAmt">Amount to exchange</label><input type="number" id="mkAmt" value="500" min="0" step="any" inputmode="decimal" /></div>
+          <div class="field"><label for="mkOffered">Rate you were offered</label><input type="number" id="mkOffered" min="0" step="any" inputmode="decimal" placeholder="e.g. 0.88" /></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div class="field"><label>From</label><div id="mkFrom"></div></div>
+          <div class="field"><label>To</label><div id="mkTo"></div></div>
+        </div>
+        <p class="note" id="mkMid">Mid-market rate loads automatically — the offered-rate box is pre-filled 3% worse so you can see how the fee is worked out.</p>
+        <div class="out" id="mkOut"></div>
+        <div class="err" id="mkErr"></div>
+        <p class="note" data-ratesrc></p>
+      </div>
+
+      <!-- TOOL 10: Salary -->
+      <div class="card wide" data-tool data-cat="travel" data-name="remote salary converter annual monthly hourly pay freelancer">
+        <h3>Remote Salary Converter</h3>
+        <p class="desc">Got a job offer or a client in another country? Convert an annual salary into a second currency and break it down into monthly, biweekly, weekly and hourly pay (based on a 40-hour week) so offers are easy to compare.</p>
+        <div class="row">
+          <div class="field"><label for="salAmt">Annual salary</label><input type="number" id="salAmt" value="60000" min="0" step="any" inputmode="decimal" /></div>
+          <div class="field"><label>Paid in</label><div id="salFrom"></div></div>
+          <div class="field"><label>Convert to</label><div id="salTo"></div></div>
+        </div>
+        <div class="stats" id="salStats"></div>
+        <p class="note" data-ratesrc></p>
+        <div class="err" id="salErr"></div>
+        <p class="note">Gross pay before tax. Hourly rate assumes 52 weeks × 40 hours = 2,080 working hours a year; biweekly = annual ÷ 26.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <div class="info" id="about">
+    <h2>About CurrencyKit</h2>
+    <p>CurrencyKit is a free set of currency tools built for travelers, remote workers, online shoppers and freelancers who deal with money across borders. Every rate on this page comes from live public data — the same mid-market (interbank) rates that banks trade at among themselves — covering more than 160 currencies, plus European Central Bank history back to 1999 and live crypto prices from CoinGecko.</p>
+    <p>We show the mid-market rate because it is the fairest reference point there is: it lets you see exactly how much a bank, card or exchange office is adding on top. We never add a markup of our own, we never ask you to sign up, and every tool runs right in your browser.</p>
+    <p>One honest note: mid-market rates are for information only — they are not trading rates, and no consumer can exchange at exactly this rate. The rate you actually receive will include your provider's markup and fees, which is exactly what our Exchange Markup Calculator is for.</p>
+  </div>
+
+  <!-- FAQ -->
+  <div id="faq">
+    <div class="info" style="background:transparent;border:none;padding:0 0 4px"><h2>Frequently Asked Questions</h2></div>
+    <details>
+      <summary>Why is the bank rate different from the rate shown here?</summary>
+      <p>The rate on this page is the mid-market rate — the midpoint between what banks buy and sell at on the global market, with nothing added. Your bank, card provider or exchange office takes that rate and adds a markup (often 1–4%, and 5%+ at airports) plus sometimes a flat fee. That difference is their profit. It is not a scam, but it is rarely shown clearly — use our Exchange Markup Calculator to see exactly what a quoted rate costs you.</p>
+    </details>
+    <details>
+      <summary>What is a mid-market (interbank) rate?</summary>
+      <p>It is the real exchange rate banks and large financial institutions use when trading currencies with each other, and the rate you see quoted on the news. It moves during the trading week as supply and demand change. Consumer services start from this rate and add their margin, so it is the best benchmark for judging whether an offer is fair.</p>
+    </details>
+    <details>
+      <summary>How often are the rates updated?</summary>
+      <p>The converter rates refresh once a day from our data provider (the timestamp above the converter shows the exact update time) — daily rates are the standard for cash, travel and invoice conversions. Historical rates come from the European Central Bank's daily reference data, available back to 1999. Crypto prices are fetched live from CoinGecko each time the tool runs.</p>
+    </details>
+    <details>
+      <summary>Can I actually exchange money at these rates?</summary>
+      <p>No — nobody exchanges at the exact mid-market rate, because every provider adds a margin. Think of the rates here as the "true" price of a currency: the closer an offer is to the mid-market rate, the better the deal. Comparing offers against this benchmark is the easiest way to avoid overpaying.</p>
+    </details>
+    <details>
+      <summary>Is CurrencyKit free? Do I need an account?</summary>
+      <p>Yes, completely free, and no account or sign-up is needed. All ten tools run in your browser; the only data fetched is exchange-rate data from public sources.</p>
+    </details>
+    <details>
+      <summary>Why do crypto prices here sometimes differ from my exchange app?</summary>
+      <p>CoinGecko aggregates prices across many exchanges, while your app shows its own exchange's prices plus its fees and spread. Small differences are normal — and with crypto's volatility, prices can also move between the moment this page loads and the moment you check your app.</p>
+    </details>
+  </div>
+
+  <!-- Contact -->
+  <div class="info" id="contact">
+    <h2>Contact</h2>
+    <p>Questions, a rate that looks wrong, or an idea for a new currency tool? Email us at <b>hello [at] tapetoolhq.com</b> — we read every message and usually reply within a couple of working days.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>More Tools — Our Network</h3>
+    <div class="net">
+      <a href="https://tools.tapetoolhq.com" target="_blank" rel="noopener">ToolBench</a>
+      <a href="https://creatorkit.tapetoolhq.com" target="_blank" rel="noopener">CreatorKit</a>
+      <a href="https://prokit.tapetoolhq.com" target="_blank" rel="noopener">ProKit</a>
+      <a href="https://devkit.tapetoolhq.com" target="_blank" rel="noopener">DevKit</a>
+      <a href="https://codeora.tapetoolhq.com" target="_blank" rel="noopener">Codeora</a>
+      <a href="https://pdfkit.tapetoolhq.com" target="_blank" rel="noopener">PDFKit</a>
+      <a href="https://netkit.tapetoolhq.com" target="_blank" rel="noopener">NetKit</a>
+      <a href="https://resumekit.tapetoolhq.com" target="_blank" rel="noopener">ResumeKit</a>
+      <a href="https://imagekit.tapetoolhq.com" target="_blank" rel="noopener">ImageKit</a>
+      <a href="https://healthkit.tapetoolhq.com" target="_blank" rel="noopener">HealthKit</a>
+      <a href="https://sellerkit.tapetoolhq.com" target="_blank" rel="noopener">SellerKit</a>
+      <a href="https://studykit.tapetoolhq.com" target="_blank" rel="noopener">StudyKit</a>
+      <a href="https://typingkit.tapetoolhq.com" target="_blank" rel="noopener">TypingKit</a>
+      <a href="https://wheelkit.tapetoolhq.com" target="_blank" rel="noopener">WheelKit</a>
+      <a href="https://datekit.tapetoolhq.com" target="_blank" rel="noopener">DateKit</a>
+      <a href="https://mortgagekit.tapetoolhq.com" target="_blank" rel="noopener">MortgageKit</a>
+      <a href="https://paycheckkit.tapetoolhq.com" target="_blank" rel="noopener">PaycheckKit</a>
+      <a href="https://investkit.tapetoolhq.com" target="_blank" rel="noopener">InvestKit</a>
+      <a href="https://mathkit.tapetoolhq.com" target="_blank" rel="noopener">MathKit</a>
+      <a href="https://tempokit.tapetoolhq.com" target="_blank" rel="noopener">TempoKit</a>
+      <a href="https://buildkit.tapetoolhq.com" target="_blank" rel="noopener">BuildKit</a>
+      <a href="https://convertkit.tapetoolhq.com" target="_blank" rel="noopener">ConvertKit</a>
+      <a href="https://energykit.tapetoolhq.com" target="_blank" rel="noopener">EnergyKit</a>
+      <a href="https://seokit.tapetoolhq.com" target="_blank" rel="noopener">SEOKit</a>
+      <a href="https://pensionkit.tapetoolhq.com" target="_blank" rel="noopener">PensionKit</a>
+      <a href="https://tokenkit.tapetoolhq.com" target="_blank" rel="noopener">TokenKit</a>
+      <a href="https://visakit.tapetoolhq.com" target="_blank" rel="noopener">VisaKit</a>
+    </div>
+    <div class="fine">
+      <b>CurrencyKit</b> — free currency converter and money tools from the TapeToolHQ network.<br />
+      Rates are mid-market rates, updated daily, for information only — not trading or financial advice. Banks and exchange offices charge a markup on top of these rates. Historical data: European Central Bank via Frankfurter. Crypto prices: CoinGecko.
+    </div>
+  </div>
+<p>© 2026 TapeToolHQ. All rights reserved. Content on this site may not be copied, reproduced, or republished without written permission.</p></footer>
+
+<script>
+/* ================= Currency data ================= */
+var NAMES = {
+USD:"US Dollar",EUR:"Euro",GBP:"British Pound",JPY:"Japanese Yen",CAD:"Canadian Dollar",AUD:"Australian Dollar",
+CHF:"Swiss Franc",BRL:"Brazilian Real",CNY:"Chinese Yuan",INR:"Indian Rupee",SEK:"Swedish Krona",NZD:"New Zealand Dollar",
+MXN:"Mexican Peso",SGD:"Singapore Dollar",HKD:"Hong Kong Dollar",NOK:"Norwegian Krone",KRW:"South Korean Won",
+TRY:"Turkish Lira",ZAR:"South African Rand",PLN:"Polish Zloty",THB:"Thai Baht",IDR:"Indonesian Rupiah",
+HUF:"Hungarian Forint",CZK:"Czech Koruna",ILS:"Israeli Shekel",PHP:"Philippine Peso",AED:"UAE Dirham",
+AFN:"Afghan Afghani",ALL:"Albanian Lek",AMD:"Armenian Dram",ANG:"Netherlands Antillean Guilder",AOA:"Angolan Kwanza",
+ARS:"Argentine Peso",AWG:"Aruban Florin",AZN:"Azerbaijani Manat",BAM:"Bosnia-Herzegovina Mark",BBD:"Barbadian Dollar",
+BDT:"Bangladeshi Taka",BGN:"Bulgarian Lev",BHD:"Bahraini Dinar",BIF:"Burundian Franc",BMD:"Bermudian Dollar",
+BND:"Brunei Dollar",BOB:"Bolivian Boliviano",BSD:"Bahamian Dollar",BTN:"Bhutanese Ngultrum",BWP:"Botswana Pula",
+BYN:"Belarusian Ruble",BZD:"Belize Dollar",CDF:"Congolese Franc",CLP:"Chilean Peso",COP:"Colombian Peso",
+CRC:"Costa Rican Colón",CUP:"Cuban Peso",CVE:"Cape Verdean Escudo",DJF:"Djiboutian Franc",DKK:"Danish Krone",
+DOP:"Dominican Peso",DZD:"Algerian Dinar",EGP:"Egyptian Pound",ERN:"Eritrean Nakfa",ETB:"Ethiopian Birr",
+FJD:"Fijian Dollar",FKP:"Falkland Islands Pound",GEL:"Georgian Lari",GHS:"Ghanaian Cedi",GIP:"Gibraltar Pound",
+GMD:"Gambian Dalasi",GNF:"Guinean Franc",GTQ:"Guatemalan Quetzal",GYD:"Guyanese Dollar",HNL:"Honduran Lempira",
+HTG:"Haitian Gourde",IQD:"Iraqi Dinar",IRR:"Iranian Rial",ISK:"Icelandic Króna",JMD:"Jamaican Dollar",
+JOD:"Jordanian Dinar",KES:"Kenyan Shilling",KGS:"Kyrgyz Som",KHR:"Cambodian Riel",KMF:"Comorian Franc",
+KWD:"Kuwaiti Dinar",KYD:"Cayman Islands Dollar",KZT:"Kazakhstani Tenge",LAK:"Lao Kip",LBP:"Lebanese Pound",
+LKR:"Sri Lankan Rupee",LRD:"Liberian Dollar",LSL:"Lesotho Loti",LYD:"Libyan Dinar",MAD:"Moroccan Dirham",
+MDL:"Moldovan Leu",MGA:"Malagasy Ariary",MKD:"Macedonian Denar",MMK:"Myanmar Kyat",MNT:"Mongolian Tögrög",
+MOP:"Macanese Pataca",MRU:"Mauritanian Ouguiya",MUR:"Mauritian Rupee",MVR:"Maldivian Rufiyaa",MWK:"Malawian Kwacha",
+MYR:"Malaysian Ringgit",MZN:"Mozambican Metical",NAD:"Namibian Dollar",NGN:"Nigerian Naira",NIO:"Nicaraguan Córdoba",
+NPR:"Nepalese Rupee",OMR:"Omani Rial",PAB:"Panamanian Balboa",PEN:"Peruvian Sol",PGK:"Papua New Guinean Kina",
+PKR:"Pakistani Rupee",PYG:"Paraguayan Guaraní",QAR:"Qatari Riyal",RON:"Romanian Leu",RSD:"Serbian Dinar",
+RUB:"Russian Ruble",RWF:"Rwandan Franc",SAR:"Saudi Riyal",SBD:"Solomon Islands Dollar",SCR:"Seychellois Rupee",
+SDG:"Sudanese Pound",SHP:"Saint Helena Pound",SLE:"Sierra Leonean Leone",SOS:"Somali Shilling",SRD:"Surinamese Dollar",
+SSP:"South Sudanese Pound",STN:"São Tomé Dobra",SYP:"Syrian Pound",SZL:"Swazi Lilangeni",TJS:"Tajikistani Somoni",
+TMT:"Turkmenistani Manat",TND:"Tunisian Dinar",TOP:"Tongan Paʻanga",TTD:"Trinidad & Tobago Dollar",TWD:"Taiwan Dollar",
+TZS:"Tanzanian Shilling",UAH:"Ukrainian Hryvnia",UGX:"Ugandan Shilling",UYU:"Uruguayan Peso",UZS:"Uzbekistani Som",
+VES:"Venezuelan Bolívar",VND:"Vietnamese Đồng",VUV:"Vanuatu Vatu",WST:"Samoan Tālā",XAF:"Central African CFA Franc",
+XCD:"East Caribbean Dollar",XDR:"Special Drawing Rights",XOF:"West African CFA Franc",XPF:"CFP Franc",YER:"Yemeni Rial",
+ZMW:"Zambian Kwacha",ZWL:"Zimbabwean Dollar",GGP:"Guernsey Pound",IMP:"Isle of Man Pound",JEP:"Jersey Pound",
+HRK:"Croatian Kuna",SLL:"Sierra Leonean Leone (old)",GGP2:""
+};
+delete NAMES.GGP2; delete NAMES.SLL;
+var FRANK = ["USD","EUR","GBP","JPY","CAD","AUD","CHF","BRL","CNY","INR","SEK","NZD","MXN","SGD","HKD","NOK","KRW","TRY","ZAR","PLN","THB","IDR","HUF","CZK","ILS","PHP","DKK","ISK","RON","BGN"];
+var FLAG_X = {EUR:"🇪🇺",XAF:"🌍",XOF:"🌍",XPF:"🌍",XCD:"🌍",XDR:"🌐",ANG:"🇨🇼"};
+function flag(code){
+  if(FLAG_X[code]) return FLAG_X[code];
+  var cc = code.slice(0,2);
+  if(!/^[A-Z]{2}$/.test(cc)) return "💱";
+  return String.fromCodePoint(127397 + cc.charCodeAt(0)) + String.fromCodePoint(127397 + cc.charCodeAt(1));
+}
+function allCodes(){ return Object.keys(NAMES).sort(); }
+
+/* ================= State ================= */
+var RATES = null;          // rates per 1 USD
+var RATES_SOURCE = "";
+var RATES_DATE = "";       // rate date reported by the API, e.g. "2026-11-12"
+
+/* ================= Formatting ================= */
+function fmtMoney(v, code){
+  try{ return new Intl.NumberFormat("en-US",{style:"currency",currency:code,maximumFractionDigits:(v!==0 && Math.abs(v)<0.01)?4:2}).format(v); }
+  catch(e){ return v.toFixed(2) + " " + code; }
+}
+function fmtNum(v, d){
+  return new Intl.NumberFormat("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+}
+function fmtRate(r){
+  if(!isFinite(r)) return "—";
+  if(r >= 1000) return fmtNum(r,2);
+  if(r >= 100) return fmtNum(r,3);
+  if(r >= 1) return fmtNum(r,4);
+  if(r >= 0.01) return fmtNum(r,5);
+  return r.toPrecision(4);
+}
+/* "2026-11-12" -> "12 Nov 2026" (the rate date the API reports). */
+function fmtDateLong(iso){
+  if(!iso) return "";
+  var p = String(iso).slice(0,10).split("-");
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var m = parseInt(p[1],10);
+  if(p.length !== 3 || !m || m < 1 || m > 12) return String(iso);
+  return parseInt(p[2],10) + " " + MON[m-1] + " " + p[0];
+}
+function rateStamp(){
+  if(!RATES || !RATES_DATE) return "";
+  return "Rates: " + fmtDateLong(RATES_DATE) + " · Source: " + RATES_SOURCE;
+}
+function paintRateStamps(){
+  var s = rateStamp();
+  var els = document.querySelectorAll("[data-ratesrc]");
+  for(var i=0;i<els.length;i++) els[i].textContent = s;
+}
+function rateOf(from, to){ return RATES[to] / RATES[from]; }
+
+/* ================= Searchable currency select ================= */
+function makeCsel(el, codes, initial, onChange){
+  var value = initial;
+  el.classList.add("csel");
+  el.innerHTML = '<button type="button" class="csel-btn" aria-haspopup="listbox"></button>' +
+    '<div class="csel-pop" hidden><input type="text" placeholder="Search code or name…" aria-label="Search currency" />' +
+    '<div class="csel-list" role="listbox"></div></div>';
+  var btn = el.querySelector(".csel-btn"), pop = el.querySelector(".csel-pop"),
+      inp = el.querySelector("input"), list = el.querySelector(".csel-list");
+  function renderBtn(){
+    btn.innerHTML = '<span class="flag">' + flag(value) + '</span><span class="code">' + value + '</span>' +
+      '<span class="name">' + (NAMES[value]||"") + '</span><span class="car">▾</span>';
+  }
+  function renderList(q){
+    q = (q||"").trim().toLowerCase();
+    var html = "", shown = 0;
+    for(var i=0;i<codes.length;i++){
+      var c = codes[i], n = NAMES[c]||"";
+      if(q && c.toLowerCase().indexOf(q)!==0 && n.toLowerCase().indexOf(q)===-1) continue;
+      html += '<button type="button" class="csel-opt' + (c===value?" sel":"") + '" data-code="' + c + '">' +
+        '<span class="flag">' + flag(c) + '</span><span class="code">' + c + '</span><span class="name">' + n + '</span></button>';
+      shown++;
+    }
+    list.innerHTML = shown ? html : '<div class="csel-none">No currency matches.</div>';
+    var opts = list.querySelectorAll(".csel-opt");
+    for(var j=0;j<opts.length;j++){
+      opts[j].addEventListener("click", function(){
+        value = this.getAttribute("data-code"); renderBtn(); close(); onChange && onChange(value);
+      });
+    }
+  }
+  function open(){ renderList(""); inp.value=""; pop.hidden = false; inp.focus(); }
+  function close(){ pop.hidden = true; }
+  btn.addEventListener("click", function(e){ e.stopPropagation(); if(pop.hidden){ closeAllCsels(); open(); } else close(); });
+  inp.addEventListener("input", function(){ renderList(inp.value); });
+  inp.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ var f = list.querySelector(".csel-opt"); if(f) f.click(); }
+    if(e.key === "Escape") close();
+  });
+  pop.addEventListener("click", function(e){ e.stopPropagation(); });
+  el._closeCsel = close;
+  renderBtn();
+  return { get: function(){ return value; }, set: function(c){ value = c; renderBtn(); } };
+}
+var cselRegistry = [];
+function closeAllCsels(){ for(var i=0;i<cselRegistry.length;i++){ var e = cselRegistry[i]; if(e._closeCsel) e._closeCsel(); } }
+document.addEventListener("click", closeAllCsels);
+function regCsel(id, codes, initial, onChange){
+  var el = document.getElementById(id); cselRegistry.push(el);
+  return makeCsel(el, codes, initial, onChange);
+}
+
+/* ================= Rates loading (primary + fallback) ================= */
+function setStatus(state, text){
+  var d = document.getElementById("statusDot");
+  d.className = "dot" + (state==="err" ? " err" : state==="load" ? " load" : "");
+  document.getElementById("statusText").textContent = text;
+}
+function showRatesError(msg){
+  setStatus("err", "Could not load live rates. Check your connection and use the Refresh button to try again.");
+  var ids = ["convErr","basketErr","pairsErr","allErr","trErr","mkErr","salErr"];
+  for(var i=0;i<ids.length;i++){
+    var e = document.getElementById(ids[i]);
+    e.textContent = msg; e.classList.add("show");
+  }
+  document.getElementById("convResult").textContent = "Rates unavailable — please try again.";
+}
+function clearErrors(){
+  var errs = document.querySelectorAll(".err");
+  for(var i=0;i<errs.length;i++){ errs[i].classList.remove("show"); errs[i].textContent = ""; }
+}
+function applyRates(rates, source, dateStr){
+  RATES = rates; RATES_SOURCE = source; RATES_DATE = dateStr || "";
+  clearErrors();
+  setStatus("ok", "Rates: " + fmtDateLong(RATES_DATE) + " · Source: " + source + " · " + Object.keys(rates).length + " currencies");
+  paintRateStamps();
+  updateConverter(); updateBasket(); updatePairs(); updateAllRates(); updateTravel(); updateMarkup(true); updateSalary();
+}
+function loadRates(){
+  setStatus("load", "Loading live rates…");
+  /* Primary: Frankfurter (ECB reference rates, no key needed). It covers ~30
+     currencies, so the remaining currencies are filled from Currency API —
+     Frankfurter's rates always win where both have a currency. No rate is
+     ever invented or hardcoded. */
+  fetch("https://api.frankfurter.dev/v1/latest?base=USD")
+    .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(j){
+      if(!j.rates || !j.date) throw new Error("bad data");
+      var rates = { USD: 1 };
+      for(var k in j.rates){ rates[k] = j.rates[k]; }
+      return fetch("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json")
+        .then(function(r2){ if(!r2.ok) throw new Error("HTTP " + r2.status); return r2.json(); })
+        .then(function(j2){
+          var added = 0;
+          if(j2.usd){
+            for(var k2 in j2.usd){
+              var c = k2.toUpperCase();
+              if(!rates[c] && NAMES[c]){ rates[c] = j2.usd[k2]; added++; }
+            }
+          }
+          applyRates(rates, added ? "Frankfurter / ECB (+ Currency API for extra currencies)" : "Frankfurter / ECB", j.date);
+        })
+        .catch(function(){
+          /* Supplement failed — Frankfurter's own ~30 currencies still work. */
+          applyRates(rates, "Frankfurter / ECB", j.date);
+        });
+    })
+    .catch(function(){
+      /* Primary down — full fallback to Currency API (160+ currencies). */
+      fetch("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json")
+        .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function(j){
+          if(!j.usd || !j.date) throw new Error("bad data");
+          var rates = { USD: 1 };
+          for(var k in j.usd){ var c = k.toUpperCase(); if(NAMES[c]) rates[c] = j.usd[k]; }
+          applyRates(rates, "Currency API (fallback)", j.date);
+        })
+        .catch(function(){ showRatesError("Rates unavailable — please try again. Both live rate sources are unreachable right now, and no rates have been invented. Press Refresh rates to try again."); });
+    });
+}
+document.getElementById("refreshBtn").addEventListener("click", loadRates);
+
+/* ================= Tool 1: Converter ================= */
+var convFrom, convTo;
+function updateConverter(){
+  if(!RATES) return;
+  var amt = parseFloat(document.getElementById("convAmount").value);
+  var f = convFrom.get(), t = convTo.get();
+  if(isNaN(amt) || amt < 0){ document.getElementById("convResult").textContent = "Enter a valid amount."; document.getElementById("convUnit").textContent = ""; return; }
+  var r = rateOf(f, t), res = amt * r;
+  if(!isFinite(r)){ document.getElementById("convResult").textContent = "Rate unavailable for this pair — please try again."; document.getElementById("convUnit").textContent = ""; return; }
+  document.getElementById("convResult").textContent = fmtMoney(amt, f) + "  =  " + fmtMoney(res, t);
+  document.getElementById("convUnit").textContent = "1 " + f + " = " + fmtRate(r) + " " + t + "  ·  1 " + t + " = " + fmtRate(1/r) + " " + f;
+}
+document.getElementById("convAmount").addEventListener("input", updateConverter);
+document.getElementById("convSwap").addEventListener("click", function(){
+  var f = convFrom.get(); convFrom.set(convTo.get()); convTo.set(f); updateConverter();
+});
+document.getElementById("convChips").addEventListener("click", function(e){
+  var b = e.target.closest(".chip"); if(!b) return;
+  var chips = this.querySelectorAll(".chip");
+  for(var i=0;i<chips.length;i++) chips[i].classList.remove("on");
+  b.classList.add("on");
+  document.getElementById("convAmount").value = b.getAttribute("data-amt");
+  updateConverter();
+});
+
+/* ================= Tool 2: Basket ================= */
+var basketBase;
+var BASKET = ["USD","EUR","GBP","JPY","CAD","AUD","CHF","BRL","CNY","INR","SEK","NZD"];
+function updateBasket(){
+  if(!RATES) return;
+  var amt = parseFloat(document.getElementById("basketAmt").value);
+  var base = basketBase.get(), grid = document.getElementById("basketGrid");
+  if(isNaN(amt) || amt < 0){ grid.innerHTML = '<span class="loading">Enter a valid amount.</span>'; return; }
+  var html = "";
+  for(var i=0;i<BASKET.length;i++){
+    var c = BASKET[i];
+    if(!RATES[c]) continue;
+    html += '<div class="bcell"><div class="c">' + flag(c) + " " + c + " — " + (NAMES[c]||"") + '</div><div class="v">' + fmtMoney(amt * rateOf(base, c), c) + "</div></div>";
+  }
+  grid.innerHTML = html;
+}
+document.getElementById("basketAmt").addEventListener("input", updateBasket);
+document.getElementById("basketCopy").addEventListener("click", function(){
+  if(!RATES) return;
+  var amt = parseFloat(document.getElementById("basketAmt").value) || 0;
+  var base = basketBase.get(), lines = [fmtMoney(amt, base) + " in major currencies (mid-market, CurrencyKit):"];
+  for(var i=0;i<BASKET.length;i++){ var c = BASKET[i]; if(RATES[c]) lines.push(c + ": " + fmtMoney(amt * rateOf(base, c), c)); }
+  copyText(lines.join("\n"), document.getElementById("basketCopied"));
+});
+function copyText(txt, feedbackEl){
+  function done(){ if(feedbackEl){ feedbackEl.textContent = "Copied!"; setTimeout(function(){ feedbackEl.textContent = ""; }, 2000); } }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
+  else{
+    var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(ta); done();
+  }
+}
+
+/* ================= Tool 4: Popular pairs ================= */
+var PAIRS = [["EUR","USD"],["GBP","USD"],["USD","JPY"],["USD","CAD"],["AUD","USD"],["USD","CHF"],["EUR","GBP"],["USD","BRL"]];
+function updatePairs(){
+  if(!RATES) return;
+  var html = "";
+  for(var i=0;i<PAIRS.length;i++){
+    var f = PAIRS[i][0], t = PAIRS[i][1], r = rateOf(f, t);
+    html += "<tr><td><b>" + f + " / " + t + "</b></td><td class='r'><b>" + fmtRate(r) + "</b></td><td class='r'>" + fmtRate(1/r) + "</td></tr>";
+  }
+  document.querySelector("#pairsTable tbody").innerHTML = html;
+}
+
+/* ================= Tool 7: All rates ================= */
+var allBase;
+function updateAllRates(){
+  if(!RATES) return;
+  var base = allBase.get();
+  var q = (document.getElementById("allSearch").value || "").toLowerCase();
+  var codes = Object.keys(RATES).sort(), html = "", shown = 0;
+  for(var i=0;i<codes.length;i++){
+    var c = codes[i], n = NAMES[c] || "";
+    if(q && c.toLowerCase().indexOf(q) === -1 && n.toLowerCase().indexOf(q) === -1) continue;
+    html += "<tr><td>" + flag(c) + " <b>" + c + "</b> <span style='color:var(--muted)'>" + n + "</span></td><td class='r'>" + fmtRate(RATES[c] / RATES[base]) + "</td></tr>";
+    shown++;
+  }
+  document.querySelector("#allTable tbody").innerHTML = shown ? html : "<tr><td colspan='2'>No currency matches your search.</td></tr>";
+}
+document.getElementById("allSearch").addEventListener("input", updateAllRates);
+
+/* ================= Tool 5: History chart ================= */
+var histFrom, histTo, lastHistData = null;
+function isoDate(d){ return d.toISOString().slice(0,10); }
+function loadHistory(){
+  var f = histFrom.get(), t = histTo.get(), days = parseInt(document.getElementById("histRange").value, 10);
+  var err = document.getElementById("histErr"); err.classList.remove("show");
+  if(f === t){ err.textContent = "Pick two different currencies to see a history chart."; err.classList.add("show"); return; }
+  var end = new Date(), start = new Date(); start.setDate(start.getDate() - days);
+  var url = "https://api.frankfurter.dev/v1/" + isoDate(start) + ".." + isoDate(end) + "?from=" + f + "&to=" + t;
+  document.getElementById("histStats").innerHTML = '<span class="loading">Loading ECB history…</span>';
+  fetch(url).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(j){
+      var dates = Object.keys(j.rates || {}).sort();
+      if(!dates.length) throw new Error("empty");
+      var pts = [];
+      for(var i=0;i<dates.length;i++){ if(j.rates[dates[i]][t]) pts.push({ d: dates[i], v: j.rates[dates[i]][t] }); }
+      lastHistData = { pts: pts, f: f, t: t };
+      drawChart();
+      var open = pts[0].v, close = pts[pts.length-1].v, hi = -Infinity, lo = Infinity;
+      for(var k=0;k<pts.length;k++){ hi = Math.max(hi, pts[k].v); lo = Math.min(lo, pts[k].v); }
+      var chg = (close - open) / open * 100;
+      var cls = chg >= 0 ? "up" : "down", arrow = chg >= 0 ? "▲" : "▼";
+      document.getElementById("histStats").innerHTML =
+        statBox("Open", fmtRate(open)) + statBox("Close", fmtRate(close)) +
+        statBox("High", fmtRate(hi)) + statBox("Low", fmtRate(lo)) +
+        '<div class="stat"><div class="k">Change</div><div class="v ' + cls + '">' + arrow + " " + Math.abs(chg).toFixed(2) + "%</div></div>";
+      document.getElementById("histSrc").textContent = "Data: " + fmtDateLong(pts[0].d) + " to " + fmtDateLong(pts[pts.length-1].d) + " · Source: Frankfurter / ECB";
+    })
+    .catch(function(){
+      err.textContent = "Could not load history from Frankfurter (ECB data) right now. Please try again in a moment.";
+      err.classList.add("show");
+      document.getElementById("histStats").innerHTML = "";
+      document.getElementById("histSrc").textContent = "";
+    });
+}
+function statBox(k, v){ return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + "</div></div>"; }
+function drawChart(){
+  if(!lastHistData) return;
+  var cv = document.getElementById("histChart"), ctx = cv.getContext("2d");
+  var dpr = window.devicePixelRatio || 1;
+  var W = cv.clientWidth, H = 230;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, W, H);
+  var pts = lastHistData.pts;
+  var rawMin = Infinity, rawMax = -Infinity;
+  for(var i=0;i<pts.length;i++){ rawMin = Math.min(rawMin, pts[i].v); rawMax = Math.max(rawMax, pts[i].v); }
+  var min = rawMin, max = rawMax;
+  if(max === min){ max = min + 1; }
+  var pad = (max - min) * 0.12; min -= pad; max += pad;
+  var L = 8, R = 8, T = 16, B = 24, iw = W - L - R, ih = H - T - B;
+  var dark = document.documentElement.getAttribute("data-theme") === "dark" ||
+    (!document.documentElement.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  /* area fill */
+  ctx.beginPath();
+  for(var p=0;p<pts.length;p++){
+    var x = L + iw * (pts.length === 1 ? 0 : p / (pts.length - 1));
+    var y = T + ih * (1 - (pts[p].v - min) / (max - min));
+    if(p === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = "#d97706"; ctx.lineWidth = 2.2; ctx.stroke();
+  ctx.lineTo(L + iw, T + ih); ctx.lineTo(L, T + ih); ctx.closePath();
+  ctx.fillStyle = "rgba(217,119,6,.16)"; ctx.fill();
+  /* labels */
+  ctx.fillStyle = dark ? "#a3b2c6" : "#5d6879"; ctx.font = "11.5px Inter, sans-serif";
+  ctx.fillText(fmtRate(rawMax), L, 11);
+  ctx.fillText(fmtRate(rawMin), L, T + ih - 5);
+  ctx.fillText(pts[0].d, L, H - 6);
+  var last = pts[pts.length - 1].d, tw = ctx.measureText(last).width;
+  ctx.fillText(last, W - R - tw, H - 6);
+  /* end dot */
+  var ex = L + iw, ey = T + ih * (1 - (pts[pts.length-1].v - min) / (max - min));
+  ctx.beginPath(); ctx.arc(ex - 2, ey, 3.6, 0, Math.PI * 2); ctx.fillStyle = "#d97706"; ctx.fill();
+}
+document.getElementById("histBtn").addEventListener("click", loadHistory);
+window.addEventListener("resize", function(){ if(lastHistData) drawChart(); });
+
+/* ================= Tool 6: Historical lookup ================= */
+var lookFrom, lookTo;
+document.getElementById("lookDate").value = "2020-01-15";
+document.getElementById("lookDate").max = isoDate(new Date());
+function lookupHistorical(){
+  var date = document.getElementById("lookDate").value;
+  var f = lookFrom.get(), t = lookTo.get();
+  var err = document.getElementById("lookErr"), out = document.getElementById("lookOut");
+  err.classList.remove("show"); out.classList.remove("show");
+  if(!date){ err.textContent = "Pick a date first."; err.classList.add("show"); return; }
+  if(date < "1999-01-04"){ err.textContent = "ECB reference rates start in January 1999 — pick a date from 1999 onward."; err.classList.add("show"); return; }
+  if(f === t){ err.textContent = "Pick two different currencies."; err.classList.add("show"); return; }
+  out.innerHTML = '<span class="loading">Looking up the rate for ' + date + "…</span>"; out.classList.add("show");
+  fetch("https://api.frankfurter.dev/v1/" + date + "?from=" + f + "&to=" + t)
+    .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(j){
+      var then = j.rates && j.rates[t];
+      if(!then) throw new Error("no rate");
+      renderLookup(date, f, t, then, j.date, "Frankfurter / ECB");
+    })
+    .catch(function(){
+      /* Fallback: Currency API date-pinned file (single fetch). */
+      fetch("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@" + date + "/v1/currencies/" + f.toLowerCase() + ".json")
+        .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function(j2){
+          var base = j2[f.toLowerCase()];
+          var then2 = base && base[t.toLowerCase()];
+          if(!then2) throw new Error("no rate");
+          renderLookup(date, f, t, then2, date, "Currency API (fallback)");
+        })
+        .catch(function(){ out.classList.remove("show"); err.textContent = "Could not fetch that date's rate right now. Please try again."; err.classList.add("show"); });
+    });
+}
+function renderLookup(date, f, t, then, effDate, src){
+  var out = document.getElementById("lookOut");
+  var html = "<b class='big'>On " + fmtDateLong(date) + ": 1 " + f + " = " + fmtRate(then) + " " + t + "</b>";
+  if(effDate && effDate !== date) html += "<br/><span class='note'>Note: " + fmtDateLong(date) + " was not a trading day, so this is the nearest ECB rate (" + fmtDateLong(effDate) + ").</span>";
+  if(RATES){
+    var today = rateOf(f, t), diff = (today - then) / then * 100;
+    if(isFinite(today)){
+      var cls = diff >= 0 ? "up" : "down";
+      html += "<br/>Today (" + fmtDateLong(RATES_DATE) + "): 1 " + f + " = " + fmtRate(today) + " " + t + " — a move of <b class='" + cls + "'>" + (diff >= 0 ? "+" : "") + diff.toFixed(2) + "%</b> since " + fmtDateLong(date) + ".";
+    }
+  }
+  html += "<br/><span class='note'>Source: " + src + " · Rate date: " + fmtDateLong(effDate || date) + "</span>";
+  out.innerHTML = html;
+  out.classList.add("show");
+}
+document.getElementById("lookBtn").addEventListener("click", lookupHistorical);
+
+/* ================= Tool 8: Travel money ================= */
+var trHome, trDest;
+function updateTravel(){
+  if(!RATES) return;
+  var days = parseInt(document.getElementById("trDays").value, 10);
+  var daily = parseFloat(document.getElementById("trDaily").value);
+  var cashPct = parseInt(document.getElementById("trCash").value, 10);
+  document.getElementById("trCashVal").textContent = cashPct + "%";
+  var out = document.getElementById("trOut");
+  if(isNaN(days) || days < 1 || isNaN(daily) || daily < 0){ out.innerHTML = "Enter valid trip days and a daily budget."; out.classList.add("show"); return; }
+  var home = trHome.get(), dest = trDest.get(), r = rateOf(home, dest);
+  if(!isFinite(r)){ out.innerHTML = "Rate unavailable for this pair right now — please try again."; out.classList.add("show"); return; }
+  var totalHome = days * daily, totalDest = totalHome * r;
+  var cashDest = totalDest * cashPct / 100, cardDest = totalDest - cashDest;
+  out.innerHTML = "<b class='big'>Trip total: " + fmtMoney(totalDest, dest) + "</b> <span style='color:var(--muted)'>(" + fmtMoney(totalHome, home) + ")</span>" +
+    "<br/>Per day at destination: <b>" + fmtMoney(daily * r, dest) + "</b>" +
+    "<br/>Cash to carry (" + cashPct + "%): <b>" + fmtMoney(cashDest, dest) + "</b> · On card (" + (100 - cashPct) + "%): <b>" + fmtMoney(cardDest, dest) + "</b>" +
+    "<br/><span class='note'>Budget a little extra on top — your card or cash provider will add its own markup to the mid-market rate.</span>";
+  out.classList.add("show");
+}
+document.getElementById("trDays").addEventListener("input", updateTravel);
+document.getElementById("trDaily").addEventListener("input", updateTravel);
+document.getElementById("trCash").addEventListener("input", updateTravel);
+
+/* ================= Tool 9: Markup ================= */
+var mkFrom, mkTo, mkPrefilledFor = "";
+function updateMarkup(fromRates){
+  if(!RATES) return;
+  var f = mkFrom.get(), t = mkTo.get(), mid = rateOf(f, t);
+  document.getElementById("mkMid").innerHTML = "Mid-market rate right now: <b>1 " + f + " = " + fmtRate(mid) + " " + t + "</b>. The offered-rate box " +
+    (fromRates ? "has been pre-filled 3% worse so you can see exactly how the hidden fee is worked out — replace it with your real quote." : "should hold the rate your bank or bureau quoted you.");
+  var key = f + "/" + t;
+  if(isFinite(mid) && fromRates && (mkPrefilledFor !== key || document.getElementById("mkOffered").dataset.touched !== "1")){
+    if(mkPrefilledFor !== key){ document.getElementById("mkOffered").value = (mid * 0.97).toFixed(4); mkPrefilledFor = key; delete document.getElementById("mkOffered").dataset.touched; }
+  }
+  calcMarkup(mid);
+}
+function calcMarkup(mid){
+  var amt = parseFloat(document.getElementById("mkAmt").value);
+  var offered = parseFloat(document.getElementById("mkOffered").value);
+  var f = mkFrom.get(), t = mkTo.get();
+  var out = document.getElementById("mkOut");
+  if(!RATES || isNaN(amt) || amt < 0 || isNaN(offered) || offered <= 0){ out.classList.remove("show"); return; }
+  if(mid === undefined) mid = rateOf(f, t);
+  if(!isFinite(mid)){ out.classList.remove("show"); return; }
+  var atMid = amt * mid, atOffered = amt * offered, loss = atMid - atOffered;
+  var pct = atMid > 0 ? (loss / atMid) * 100 : 0;
+  if(loss < -0.0001){
+    out.innerHTML = "That offered rate is <b>better</b> than today's mid-market rate by " + fmtMoney(-loss, t) + " (" + Math.abs(pct).toFixed(2) + "%). Double-check the quote — genuine offers are almost never above mid-market.";
+  } else {
+    out.innerHTML = "At mid-market you would receive <b>" + fmtMoney(atMid, t) + "</b>. At the offered rate you get <b>" + fmtMoney(atOffered, t) + "</b>." +
+      "<br/>Hidden fee: <b class='big' style='color:var(--bad)'>" + fmtMoney(loss, t) + " (" + pct.toFixed(2) + "%)</b> — that is what this exchange really costs you." +
+      (pct >= 4 ? "<br/><span class='note'>Over 4% is airport territory — a specialist transfer service or a travel card would very likely beat this.</span>" :
+       pct >= 1.5 ? "<br/><span class='note'>A typical bank markup. A specialist service may do better.</span>" :
+                    "<br/><span class='note'>Under 1.5% is a fairly honest quote.</span>");
+  }
+  out.classList.add("show");
+}
+document.getElementById("mkAmt").addEventListener("input", function(){ calcMarkup(); });
+document.getElementById("mkOffered").addEventListener("input", function(){ this.dataset.touched = "1"; calcMarkup(); });
+
+/* ================= Tool 10: Salary ================= */
+var salFrom, salTo;
+function updateSalary(){
+  if(!RATES) return;
+  var amt = parseFloat(document.getElementById("salAmt").value);
+  var el = document.getElementById("salStats");
+  if(isNaN(amt) || amt < 0){ el.innerHTML = '<span class="loading">Enter a valid annual salary.</span>'; return; }
+  var conv = amt * rateOf(salFrom.get(), salTo.get()), c = salTo.get();
+  if(!isFinite(conv)){ el.innerHTML = '<span class="loading">Rate unavailable for this pair right now — please try again.</span>'; return; }
+  el.innerHTML =
+    statBox("Annual", fmtMoney(conv, c)) +
+    statBox("Monthly", fmtMoney(conv / 12, c)) +
+    statBox("Biweekly", fmtMoney(conv / 26, c)) +
+    statBox("Weekly", fmtMoney(conv / 52, c)) +
+    statBox("Hourly (40h wk)", fmtMoney(conv / 2080, c));
+}
+document.getElementById("salAmt").addEventListener("input", updateSalary);
+
+/* ================= Tool 3: Crypto ================= */
+var COINS = [
+  { id: "bitcoin", sym: "BTC", name: "Bitcoin" }, { id: "ethereum", sym: "ETH", name: "Ethereum" },
+  { id: "solana", sym: "SOL", name: "Solana" }, { id: "ripple", sym: "XRP", name: "XRP" },
+  { id: "cardano", sym: "ADA", name: "Cardano" }, { id: "dogecoin", sym: "DOGE", name: "Dogecoin" }
+];
+var PRICES = null;
+(function initCryptoSelect(){
+  var sel = document.getElementById("cryptoCoin"), html = "";
+  for(var i=0;i<COINS.length;i++) html += '<option value="' + COINS[i].id + '">' + COINS[i].sym + " — " + COINS[i].name + "</option>";
+  sel.innerHTML = html;
+})();
+function loadCrypto(){
+  var err = document.getElementById("cryptoErr"); err.classList.remove("show");
+  var ids = COINS.map(function(c){ return c.id; }).join(",");
+  fetch("https://api.coingecko.com/api/v3/simple/price?ids=" + ids + "&vs_currencies=usd,eur,gbp&include_24hr_change=true")
+    .then(function(r){
+      if(r.status === 429) throw new Error("limit");
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(function(j){
+      PRICES = j;
+      var html = "";
+      for(var i=0;i<COINS.length;i++){
+        var c = COINS[i], p = j[c.id];
+        if(!p){ html += "<tr><td><b>" + c.sym + "</b> " + c.name + "</td><td class='r' colspan='4'>Unavailable</td></tr>"; continue; }
+        var chg = p.usd_24h_change, cls = chg >= 0 ? "up" : "down";
+        html += "<tr><td><b>" + c.sym + "</b> " + c.name + "</td><td class='r'>" + fmtMoney(p.usd, "USD") + "</td><td class='r'>" + fmtMoney(p.eur, "EUR") + "</td><td class='r'>" + fmtMoney(p.gbp, "GBP") + "</td><td class='r " + cls + "'>" + (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%</td></tr>";
+      }
+      document.querySelector("#cryptoTable tbody").innerHTML = html;
+      updateCrypto();
+    })
+    .catch(function(e){
+      document.querySelector("#cryptoTable tbody").innerHTML = "<tr><td colspan='5'>Live crypto prices unavailable right now.</td></tr>";
+      err.innerHTML = (e.message === "limit"
+        ? "CoinGecko's free tier rate limit was hit — this is common, and no prices have been faked to fill the gap. "
+        : "Could not reach CoinGecko for live crypto prices. ") +
+        '<button class="btn small" type="button" onclick="loadCrypto()">Retry crypto prices</button>';
+      err.classList.add("show");
+    });
+}
+function updateCrypto(){
+  var out = document.getElementById("cryptoOut");
+  if(!PRICES){ out.classList.remove("show"); return; }
+  var amt = parseFloat(document.getElementById("cryptoAmt").value);
+  var coinId = document.getElementById("cryptoCoin").value;
+  var fiat = document.getElementById("cryptoFiat").value;
+  var dir = document.getElementById("cryptoDir").value;
+  var coin = COINS.filter(function(c){ return c.id === coinId; })[0];
+  var price = PRICES[coinId] && PRICES[coinId][fiat];
+  if(isNaN(amt) || amt < 0 || !price){ out.innerHTML = "Enter a valid amount."; out.classList.add("show"); return; }
+  var FC = fiat.toUpperCase();
+  if(dir === "tofiat"){
+    out.innerHTML = "<b class='big'>" + amt + " " + coin.sym + " = " + fmtMoney(amt * price, FC) + "</b><br/><span class='note'>At 1 " + coin.sym + " = " + fmtMoney(price, FC) + " (CoinGecko, just now).</span>";
+  } else {
+    out.innerHTML = "<b class='big'>" + fmtMoney(amt, FC) + " = " + fmtNum(amt / price, 6) + " " + coin.sym + "</b><br/><span class='note'>At 1 " + coin.sym + " = " + fmtMoney(price, FC) + " (CoinGecko, just now). Exchanges add their own fees and spread.</span>";
+  }
+  out.classList.add("show");
+}
+document.getElementById("cryptoAmt").addEventListener("input", updateCrypto);
+document.getElementById("cryptoCoin").addEventListener("change", updateCrypto);
+document.getElementById("cryptoFiat").addEventListener("change", updateCrypto);
+document.getElementById("cryptoDir").addEventListener("change", updateCrypto);
+
+/* ================= Build all selects ================= */
+var CODES = allCodes();
+convFrom = regCsel("convFrom", CODES, "USD", updateConverter);
+convTo   = regCsel("convTo", CODES, "EUR", updateConverter);
+basketBase = regCsel("basketBase", CODES, "USD", updateBasket);
+allBase  = regCsel("allBase", CODES, "USD", updateAllRates);
+histFrom = regCsel("histFrom", FRANK, "USD", null);
+histTo   = regCsel("histTo", FRANK, "EUR", null);
+lookFrom = regCsel("lookFrom", FRANK, "USD", null);
+lookTo   = regCsel("lookTo", FRANK, "EUR", null);
+trHome   = regCsel("trHome", CODES, "USD", updateTravel);
+trDest   = regCsel("trDest", CODES, "EUR", updateTravel);
+mkFrom   = regCsel("mkFrom", CODES, "USD", function(){ mkPrefilledFor = ""; updateMarkup(true); });
+mkTo     = regCsel("mkTo", CODES, "EUR", function(){ mkPrefilledFor = ""; updateMarkup(true); });
+salFrom  = regCsel("salFrom", CODES, "USD", updateSalary);
+salTo    = regCsel("salTo", CODES, "GBP", updateSalary);
+
+/* ================= Category filter + search ================= */
+var currentCat = "all", currentQuery = "";
+function applyFilter(){
+  var tools = document.querySelectorAll("[data-tool]");
+  var anyVisible = false;
+  for(var i=0;i<tools.length;i++){
+    var t = tools[i];
+    var catOk = currentCat === "all" || t.getAttribute("data-cat") === currentCat;
+    var qOk = !currentQuery || (t.getAttribute("data-name") + " " + t.querySelector("h2,h3").textContent).toLowerCase().indexOf(currentQuery) !== -1;
+    var show = catOk && qOk;
+    t.classList.toggle("hidden-tool", !show);
+    if(show) anyVisible = true;
+  }
+  var secs = document.querySelectorAll("[data-sec]");
+  for(var s=0;s<secs.length;s++){
+    var sec = secs[s], has = false, kids = sec.querySelectorAll("[data-tool]");
+    for(var k=0;k<kids.length;k++) if(!kids[k].classList.contains("hidden-tool")) has = true;
+    sec.style.display = has ? "" : "none";
+  }
+  document.getElementById("noResults").classList.toggle("show", !anyVisible);
+}
+var catBtns = document.querySelectorAll(".cat");
+for(var ci=0;ci<catBtns.length;ci++){
+  catBtns[ci].addEventListener("click", function(){
+    for(var j=0;j<catBtns.length;j++) catBtns[j].classList.remove("on");
+    this.classList.add("on");
+    currentCat = this.getAttribute("data-cat");
+    applyFilter();
+  });
+}
+document.getElementById("toolSearch").addEventListener("input", function(){
+  currentQuery = this.value.trim().toLowerCase();
+  applyFilter();
+});
+
+/* ================= Theme toggle (this session only) ================= */
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var html = document.documentElement;
+  var cur = html.getAttribute("data-theme");
+  var darkNow = cur === "dark" || (!cur && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  html.setAttribute("data-theme", darkNow ? "light" : "dark");
+  if(lastHistData) drawChart();
+});
+
+/* ================= Go ================= */
+loadRates();
+loadCrypto();
+loadHistory();
+</script>
+</body>
+</html>
